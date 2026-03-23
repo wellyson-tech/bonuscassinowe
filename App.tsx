@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
+import { Analytics } from '@vercel/analytics/react';
 import { supabase } from './lib/supabase';
 import { BRAND as DEFAULT_BRAND, ADMIN_UID, Icons } from './constants';
 import LinkButton from './components/LinkButton';
@@ -254,8 +255,14 @@ const App: React.FC = () => {
     </div>
   );
 
-  if (view === 'admin') return <AdminPanel />;
+  if (view === 'admin') return (
+    <>
+      <AdminPanel />
+      <Analytics />
+    </>
+  );
   if (view === 'login') return (
+    <>
       <div className="min-h-screen flex items-center justify-center p-6 bg-black relative overflow-hidden">
         <BackgroundElements />
         <div className="w-full max-w-sm glass-card p-10 rounded-[3.5rem] text-center z-10 border border-white/10 shadow-2xl">
@@ -268,18 +275,35 @@ const App: React.FC = () => {
           </form>
         </div>
       </div>
+      <Analytics />
+    </>
   );
 
-  if (view === 'roleta') return <CategoryPageView categoryName="Roleta" />;
+  if (view === 'roleta') return (
+    <>
+      <CategoryPageView categoryName="Roleta" />
+      <Analytics />
+    </>
+  );
   
   if (view === 'bonusaleatorio') {
     const cfg = brand.extraPages?.bonusaleatorio;
-    return <CategoryPageView categoryName="Bonus Aleatorio" title={cfg?.title} tagline={cfg?.tagline} badge={cfg?.badge} />;
+    return (
+      <>
+        <CategoryPageView categoryName="Bonus Aleatorio" title={cfg?.title} tagline={cfg?.tagline} badge={cfg?.badge} />
+        <Analytics />
+      </>
+    );
   }
 
   if (view === '5debonus') {
     const cfg = brand.extraPages?.cinco_bonus;
-    return <CategoryPageView categoryName="5 de Bonus" title={cfg?.title} tagline={cfg?.tagline} badge={cfg?.badge} />;
+    return (
+      <>
+        <CategoryPageView categoryName="5 de Bonus" title={cfg?.title} tagline={cfg?.tagline} badge={cfg?.badge} />
+        <Analytics />
+      </>
+    );
   }
 
   return (
@@ -356,6 +380,7 @@ const App: React.FC = () => {
           <p className="text-[10px] text-gray-500 font-black uppercase tracking-[0.4em]">{brand.footerText?.split('EXTRAS:')[0]?.split('ORDER:')[0] || `${brand.name} © 2025`}</p>
         </footer>
       </main>
+      <Analytics />
     </div>
   );
 };
