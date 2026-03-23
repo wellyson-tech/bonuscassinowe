@@ -320,11 +320,25 @@ const App: React.FC = () => {
 
         <div className={`w-full space-y-6 mb-16 transition-all duration-300 min-h-[400px] ${isTransitioning ? 'opacity-0 scale-95' : 'opacity-100 scale-100'}`}>
           {activeCategory.trim().toLowerCase() === 'listas' && (
-            <a href="#/roleta" onClick={(e) => { e.preventDefault(); window.location.hash = '#/roleta'; setView('roleta'); }} className="relative w-full p-5 rounded-[2.2rem] flex items-center gap-5 group overflow-hidden border-b-[6px] neon-purple-btn text-purple-100 transform hover:scale-[1.03] transition-all duration-300 shadow-xl">
-              <div className="flex-shrink-0 z-10 group-hover:rotate-6 transition-transform duration-500"><div className="relative w-12 h-12 flex items-center justify-center rounded-2xl p-1 bg-white/5 border border-white/10 overflow-hidden"><img src={brand.logoUrl} className="w-full h-full object-cover rounded-xl" alt="Logo" /></div></div>
-              <div className="flex-grow text-left z-10"><h3 className="text-[16px] font-black uppercase tracking-tight leading-tight">{brand.roletaTitle}</h3><p className="text-[12px] font-medium mt-1 opacity-60 text-gray-400">{brand.roletaTagline}</p></div>
-              <div className="flex-shrink-0 z-10 opacity-30 group-hover:opacity-100 transition-all transform group-hover:translate-x-2"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7-7 7" /></svg></div>
-            </a>
+            <>
+              <a href="#/roleta" onClick={(e) => { e.preventDefault(); window.location.hash = '#/roleta'; setView('roleta'); }} className="relative w-full p-5 rounded-[2.2rem] flex items-center gap-5 group overflow-hidden border-b-[6px] neon-purple-btn text-purple-100 transform hover:scale-[1.03] transition-all duration-300 shadow-xl">
+                <div className="flex-shrink-0 z-10 group-hover:rotate-6 transition-transform duration-500"><div className="relative w-12 h-12 flex items-center justify-center rounded-2xl p-1 bg-white/5 border border-white/10 overflow-hidden"><img src={brand.logoUrl} className="w-full h-full object-cover rounded-xl" alt="Logo" /></div></div>
+                <div className="flex-grow text-left z-10"><h3 className="text-[16px] font-black uppercase tracking-tight leading-tight">{brand.roletaTitle}</h3><p className="text-[12px] font-medium mt-1 opacity-60 text-gray-400">{brand.roletaTagline}</p></div>
+                <div className="flex-shrink-0 z-10 opacity-30 group-hover:opacity-100 transition-all transform group-hover:translate-x-2"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7-7 7" /></svg></div>
+              </a>
+              
+              <a href="#/bonusaleatorio" onClick={(e) => { e.preventDefault(); window.location.hash = '#/bonusaleatorio'; setView('bonusaleatorio'); }} className="relative w-full p-5 rounded-[2.2rem] flex items-center gap-5 group overflow-hidden border-b-[6px] neon-green-btn text-emerald-100 transform hover:scale-[1.03] transition-all duration-300 shadow-xl">
+                <div className="flex-shrink-0 z-10 group-hover:rotate-6 transition-transform duration-500"><div className="relative w-12 h-12 flex items-center justify-center rounded-2xl p-1 bg-white/5 border border-white/10 overflow-hidden"><img src={brand.logoUrl} className="w-full h-full object-cover rounded-xl" alt="Logo" /></div></div>
+                <div className="flex-grow text-left z-10"><h3 className="text-[16px] font-black uppercase tracking-tight leading-tight">{brand.extraPages?.bonusaleatorio?.title}</h3><p className="text-[12px] font-medium mt-1 opacity-60 text-gray-400">{brand.extraPages?.bonusaleatorio?.tagline}</p></div>
+                <div className="flex-shrink-0 z-10 opacity-30 group-hover:opacity-100 transition-all transform group-hover:translate-x-2"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7-7 7" /></svg></div>
+              </a>
+
+              <a href="#/5debonus" onClick={(e) => { e.preventDefault(); window.location.hash = '#/5debonus'; setView('5debonus'); }} className="relative w-full p-5 rounded-[2.2rem] flex items-center gap-5 group overflow-hidden border-b-[6px] neon-purple-btn text-purple-100 transform hover:scale-[1.03] transition-all duration-300 shadow-xl">
+                <div className="flex-shrink-0 z-10 group-hover:rotate-6 transition-transform duration-500"><div className="relative w-12 h-12 flex items-center justify-center rounded-2xl p-1 bg-white/5 border border-white/10 overflow-hidden"><img src={brand.logoUrl} className="w-full h-full object-cover rounded-xl" alt="Logo" /></div></div>
+                <div className="flex-grow text-left z-10"><h3 className="text-[16px] font-black uppercase tracking-tight leading-tight">{brand.extraPages?.cinco_bonus?.title}</h3><p className="text-[12px] font-medium mt-1 opacity-60 text-gray-400">{brand.extraPages?.cinco_bonus?.tagline}</p></div>
+                <div className="flex-shrink-0 z-10 opacity-30 group-hover:opacity-100 transition-all transform group-hover:translate-x-2"><svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 5l7 7-7 7" /></svg></div>
+              </a>
+            </>
           )}
           {filteredLinks.map((link) => (
             <LinkButton key={link.id} link={link} />
